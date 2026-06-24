@@ -1,25 +1,24 @@
 import React, { useEffect } from "react";
 import toast from "react-hot-toast";
 import { useParams, useNavigate } from "react-router-dom";
+import { collection, getDocs, query, where } from "firebase/firestore";
+import { db } from "../config/firebase";
 
 const Redirect: React.FC = () => {
-  const shortUrl = useParams();
+  const { id } = useParams();
   const navigate = useNavigate();
 
   useEffect(() => {
     const fetchOriginalUrl = async () => {
-      console.log(shortUrl);
-
       try {
-        const response = await fetch(
-          `https://short-xish.onrender.com/api/url/${shortUrl.id}`
+        const snapshot = await getDocs(
+          query(collection(db, "links"), where("shortId", "==", id))
         );
-        if (!response.ok) {
-          throw new Error("Network response was not ok");
+        if (snapshot.empty) {
+          throw new Error("Short link not found");
         }
-        const data = await response.json();
-
-        window.location.href = data.destination;
+        const { destination } = snapshot.docs[0].data();
+        window.location.href = destination;
       } catch (error) {
         toast.error("Invalid URL");
         console.error("Error fetching the original URL", error);
@@ -28,7 +27,7 @@ const Redirect: React.FC = () => {
     };
 
     fetchOriginalUrl();
-  }, [shortUrl]);
+  }, [id, navigate]);
 
   return (
     <div className="flex items-center justify-center h-screen bg-gray-100">
