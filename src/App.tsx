@@ -15,12 +15,16 @@ function App() {
       element: <Home />,
     },
     {
-      path: "/:id",
-      element: <Redirect />,
+      path: "/googled0c1b37e113bccb6.html",
+      element: <pre>google-site-verification: googled0c1b37e113bccb6.html</pre>,
     },
     {
       path: "/all-links",
       element: <AllLinks />,
+    },
+    {
+      path: "/:id",
+      element: <Redirect />,
     },
   ]);
 
